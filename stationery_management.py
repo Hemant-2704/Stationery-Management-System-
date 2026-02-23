@@ -2,10 +2,7 @@
 import json
 import os
 from datetime import datetime
-
-# ─────────────────────────────────────────────
-#  Data Storage (JSON file-based persistence)
-# ─────────────────────────────────────────────
+#  Data Storage 
 DATA_FILE = "stationery_data.json"
 LOW_STOCK_THRESHOLD = 5  # default threshold
 
@@ -22,12 +19,8 @@ def save_data(data):
     """Save inventory and history to JSON file."""
     with open(DATA_FILE, "w") as f:
         json.dump(data, f, indent=4)
-
-
-# ─────────────────────────────────────────────
+        
 #  Validation Helpers
-# ─────────────────────────────────────────────
-
 def validate_item_name(name):
     """Validate item name: non-empty string."""
     if not name or not name.strip():
@@ -56,10 +49,7 @@ def validate_price(price_str):
     except ValueError:
         raise ValueError("Price must be a positive number (e.g. 12.50).")
 
-
-# ─────────────────────────────────────────────
 #  History Logger
-# ─────────────────────────────────────────────
 
 def log_history(data, action, item_name, details=""):
     """Append an action to the history log."""
@@ -72,9 +62,7 @@ def log_history(data, action, item_name, details=""):
     data["history"].append(entry)
 
 
-# ─────────────────────────────────────────────
-#  Core CRUD Operations
-# ─────────────────────────────────────────────
+#  "Core CRUD Operations"
 
 def add_item(data):
     """Add a new stationery item to the inventory."""
@@ -179,10 +167,7 @@ def view_inventory(data):
     print(f"  Total items: {len(inventory)}   |   Total stock value: ₹{total_value:.2f}\n")
 
 
-# ─────────────────────────────────────────────
 #  Search
-# ─────────────────────────────────────────────
-
 def search_item(data):
     """Search inventory by item name or category."""
     print("\n── Search Item ──")
@@ -204,9 +189,7 @@ def search_item(data):
               f"{details['quantity']:>6} {'₹'+str(details['price']):>10}")
 
 
-# ─────────────────────────────────────────────
 #  Reports
-# ─────────────────────────────────────────────
 
 def report_low_stock(data):
     """Generate a low-stock report."""
@@ -275,10 +258,7 @@ def set_threshold(data):
         print(f"  [✗] {e}")
 
 
-# ─────────────────────────────────────────────
 #  Main Menu
-# ─────────────────────────────────────────────
-
 MENU = """
 ╔══════════════════════════════════════════╗
 ║      Stationery Management System       ║
